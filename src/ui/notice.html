@@ -1,0 +1,16 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src data:; media-src data:; object-src 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:transparent;font:15px "Segoe UI";overflow:hidden}
+main{width:calc(100% - 14px);padding:16px;display:flex;gap:12px;align-items:center;border:1px solid #71867865;box-shadow:0 3px 8px #132f2433;position:relative}
+section{flex:1}small{opacity:.78}h2{font-size:1.28em;margin:4px 0 12px}button{font:inherit;font-weight:600;cursor:pointer;background:#899c8c20;border:0;border-radius:9px;color:inherit;padding:8px 12px;font-size:.92em}
+#close{position:absolute;right:5px;top:3px;background:none;font-size:1.15em}
+#stick{width:100%;height:auto;overflow:visible}
+#arm{transform-origin:49px 44px;animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(32deg)}}
+@keyframes slide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+canvas{width:100%;height:auto;max-height:160px;object-fit:contain}
+</style></head><body>
+<main><div id="avatar"><svg id="stick" viewBox="0 0 76 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="34" cy="21" r="15"/><path d="M34 36 34 68 19 92M34 68 54 92M34 43 15 53 24 61M34 43 49 44"/><path id="arm" d="M49 44 59 41 65 22"/><path d="M30 19v1m10-1v1m-9 7q4 4 9-1" stroke-width="2.6"/></svg><canvas hidden></canvas></div>
+<section><small></small><h2></h2><button id="start"></button> <button id="later"></button><button id="close" aria-label="Закрыть">×</button></section>
+</main><script type="module" src="notice.mjs"></script></body></html>

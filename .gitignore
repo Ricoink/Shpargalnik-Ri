@@ -1,0 +1,16 @@
+.tools/
+**/bin/
+**/obj/
+publish/
+test-output/
+tmp/
+*.zip
+*.pdb
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.bak
+.env
+.env.*

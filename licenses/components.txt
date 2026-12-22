@@ -1,0 +1,7 @@
+SQLitePCLRaw.core and SQLitePCLRaw.provider.winsqlite3 2.1.11
+Copyright 2014-2024 SourceGear, LLC. Apache License 2.0, see Apache-2.0.txt.
+
+Microsoft.Data.Sqlite.Core 10.0.0, Microsoft Corporation, MIT. See NET.txt.
+Microsoft .NET Runtime and Windows Desktop Runtime. See NET.txt, NET-notices.txt and WindowsDesktop.txt.
+Microsoft WebView2 SDK. See WebView2.txt and WebView2-notice.txt.
+KaTeX 0.19.1. See app/ui/katex/LICENSE.

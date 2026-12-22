@@ -1,0 +1,473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Пакет материалов для «Шпаргальника МатАнализ»",
+  "description": "Полный снимок учебного пакета. Версия 2 добавляет карточки формул и развёрнутые задания. Пакеты версии 1 поддерживаются.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "packId",
+    "packVersion",
+    "title",
+    "topics",
+    "skills",
+    "cards",
+    "tickets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "packId": {
+      "$ref": "#/$defs/id"
+    },
+    "packVersion": {
+      "$ref": "#/$defs/revision"
+    },
+    "title": {
+      "$ref": "#/$defs/label"
+    },
+    "expectedTicketNumbers": {
+      "description": "Полный список номеров из официального перечня, если он проверен. Без поля приложение показывает охват среди импортированных билетов.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/label"
+      }
+    },
+    "topics": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/topic"
+      }
+    },
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/skill"
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/card"
+      }
+    },
+    "tickets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ticket"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "\\S"
+    },
+    "markdown": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000,
+      "pattern": "\\S"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "idList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "nonemptyIdList": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/idList"
+        },
+        {
+          "minItems": 1
+        }
+      ]
+    },
+    "topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        }
+      }
+    },
+    "skill": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "topicId",
+        "title",
+        "kind",
+        "importance",
+        "prerequisiteIds",
+        "introMd",
+        "examCoreMd",
+        "exampleMd"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "topicId": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/label"
+        },
+        "kind": {
+          "enum": [
+            "definition",
+            "theorem",
+            "method",
+            "problem"
+          ]
+        },
+        "importance": {
+          "enum": [
+            "core",
+            "extra"
+          ]
+        },
+        "prerequisiteIds": {
+          "$ref": "#/$defs/idList"
+        },
+        "introMd": {
+          "$ref": "#/$defs/markdown"
+        },
+        "examCoreMd": {
+          "$ref": "#/$defs/markdown"
+        },
+        "exampleMd": {
+          "$ref": "#/$defs/markdown"
+        },
+        "commonErrorMd": {
+          "$ref": "#/$defs/markdown"
+        },
+        "deepDiveMd": {
+          "$ref": "#/$defs/markdown"
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text",
+        "essential"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "text": {
+          "$ref": "#/$defs/label"
+        },
+        "essential": {
+          "type": "boolean"
+        }
+      }
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "skillId",
+        "assessmentRevision",
+        "kind",
+        "promptMd",
+        "answerMd",
+        "rubric",
+        "targetSeconds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "skillId": {
+          "$ref": "#/$defs/id"
+        },
+        "assessmentRevision": {
+          "$ref": "#/$defs/revision"
+        },
+        "kind": {
+          "enum": [
+            "recall",
+            "application",
+            "formula",
+            "exercise"
+          ]
+        },
+        "promptMd": {
+          "$ref": "#/$defs/markdown"
+        },
+        "hintMd": {
+          "$ref": "#/$defs/markdown"
+        },
+        "answerMd": {
+          "$ref": "#/$defs/markdown"
+        },
+        "alternativePromptMd": {
+          "$ref": "#/$defs/markdown"
+        },
+        "rubric": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "$ref": "#/$defs/criterion"
+          },
+          "contains": {
+            "type": "object",
+            "required": [
+              "essential"
+            ],
+            "properties": {
+              "essential": {
+                "const": true
+              }
+            }
+          }
+        },
+        "targetSeconds": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 600
+        },
+        "formulaLatex": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "\\S",
+          "description": "Тело формулы LaTeX без внешних разделителей $."
+        },
+        "difficulty": {
+          "enum": [
+            "basic",
+            "exam"
+          ]
+        },
+        "hintStepsMd": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/$defs/markdown"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "recall",
+                  "application"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "targetSeconds": {
+                "maximum": 90
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "formula"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "formulaLatex"
+            ],
+            "properties": {
+              "targetSeconds": {
+                "maximum": 60
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "formulaLatex"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "const": "exercise"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "difficulty"
+            ],
+            "properties": {
+              "targetSeconds": {
+                "minimum": 120
+              }
+            },
+            "not": {
+              "required": [
+                "hintMd",
+                "hintStepsMd"
+              ]
+            }
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "difficulty"
+                  ]
+                },
+                {
+                  "required": [
+                    "hintStepsMd"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "ticket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "number",
+        "parts"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "number": {
+          "$ref": "#/$defs/label"
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ticketPart"
+          }
+        }
+      }
+    },
+    "ticketPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "promptMd",
+        "coreSkillIds",
+        "extraSkillIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "promptMd": {
+          "$ref": "#/$defs/markdown"
+        },
+        "coreSkillIds": {
+          "$ref": "#/$defs/nonemptyIdList"
+        },
+        "extraSkillIds": {
+          "$ref": "#/$defs/idList"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "schemaVersion"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "cards": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "recall",
+                    "application"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
